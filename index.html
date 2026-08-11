@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munim Hasan — Oracle APEX Developer</title>
+<meta name="description" content="Munim Hasan — Oracle APEX Developer specializing in PL/SQL, Oracle Forms & Reports, Oracle APEX and modern web technologies.">
+
+<!-- ============================================================
+     HOW TO CUSTOMIZE THIS SITE
+     - Your text content lives in the HTML below, grouped by section.
+       Search for the ALL-CAPS comments like "EDIT: ABOUT TEXT" to
+       find the spots you'll want to change most often.
+     - Colors, fonts and spacing are controlled by the CSS variables
+       at the top of the <style> block under ":root".
+     - To add a new project, copy one ".project-card" block and edit it.
+     - To add a new skill, copy one ".skill-row" block and edit it.
+     - To publish: upload this whole folder (index.html + profile.jpg)
+       to GitHub Pages, Netlify, Vercel, or any static web host.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================
+     DESIGN TOKENS — change these to re-theme the whole site
+     ========================================================== */
+  :root{
+    /* --- Surfaces --- */
+    --bg:            #0a0e14;
+    --bg-soft:       #0d1219;
+    --panel:         #111823;
+    --panel-2:       #141d2a;
+    --border:        #212c3a;
+    --border-soft:   #1a2330;
+
+    /* --- Text --- */
+    --text:          #e9eef4;
+    --text-dim:      #aab6c6;
+    --text-mute:     #6d7c8e;
+
+    /* --- Accents (drawn from a SQL editor's syntax palette) --- */
+    --accent:        #5eead4;   /* cyan  — strings / primary accent   */
+    --accent-dim:    #2f8f83;
+    --accent-2:      #f5a623;   /* amber — keywords / secondary accent */
+    --accent-2-dim:  #a5721b;
+    --good:          #34d399;  /* completed / success   */
+    --pending:       #f5a623;  /* in progress            */
+
+    /* --- Type --- */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* --- Shape --- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --container: 1080px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(94,234,212,0.07), transparent 60%),
+      radial-gradient(900px 500px at 5% 10%, rgba(245,166,35,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent); color:#04211d; }
+
+  a:focus-visible,
+  button:focus-visible,
+  .skill-row:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:var(--container); margin:0 auto; padding:0 24px; }
+
+  .mono{ font-family:var(--font-mono); }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+    text-transform:none;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--accent-dim);
+    display:inline-block;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); margin:0; color:var(--text); }
+
+  section{ padding:120px 0; border-bottom:1px solid var(--border-soft); position:relative; }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{ margin-bottom:56px; max-width:640px; }
+  .section-head h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); font-weight:600; letter-spacing:-0.01em; }
+  .section-head p{ color:var(--text-dim); margin-top:14px; font-size:1.02rem; }
+
+  /* ==========================================================
+     NAV
+     ========================================================== */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,14,20,0.7);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.nav.scrolled{ border-bottom-color:var(--border-soft); background:rgba(10,14,20,0.88); }
+
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--font-mono); font-size:0.95rem; font-weight:500;
+    color:var(--text); display:flex; align-items:center; gap:2px;
+  }
+  .logo .p1{ color:var(--accent); }
+  .logo .p2{ color:var(--text-mute); }
+  .logo .cursor{
+    display:inline-block; width:7px; height:15px; margin-left:5px;
+    background:var(--accent); animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  nav.links{ display:flex; gap:2px; align-items:center; }
+  nav.links a{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-mute);
+    padding:8px 14px;
+    border-radius:var(--radius-sm);
+    transition:color .2s ease, background .2s ease;
+    position:relative;
+  }
+  nav.links a:hover{ color:var(--text); background:rgba(255,255,255,0.04); }
+  nav.links a.active{ color:var(--accent); }
+  nav.links a .idx{ color:var(--accent-2); margin-right:6px; opacity:0.75; }
+
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.8rem;
+    border:1px solid var(--accent-dim); color:var(--accent);
+    padding:8px 16px; border-radius:var(--radius-sm);
+    transition:background .2s ease, color .2s ease;
+    margin-left:8px; white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--accent); color:#04211d; }
+
+  .burger{
+    display:none; width:38px; height:38px; border-radius:8px;
+    border:1px solid var(--border); background:var(--panel);
+    align-items:center; justify-content:center; cursor:pointer;
+  }
+  .burger span, .burger span::before, .burger span::after{
+    content:""; display:block; width:16px; height:1.5px; background:var(--text-dim);
+    position:relative; transition:transform .25s ease, opacity .25s ease;
+  }
+  .burger span::before{ position:absolute; top:-6px; }
+  .burger span::after{ position:absolute; top:6px; }
+  .burger.open span{ background:transparent; }
+  .burger.open span::before{ transform:rotate(45deg); top:0; }
+  .burger.open span::after{ transform:rotate(-45deg); top:0; }
+
+  @media (max-width: 780px){
+    nav.links{
+      position:fixed; top:68px; right:0; left:0;
+      background:rgba(10,14,20,0.97); backdrop-filter:blur(10px);
+      flex-direction:column; align-items:stretch; gap:0;
+      padding:8px 24px 20px; border-bottom:1px solid var(--border-soft);
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    nav.links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+    nav.links a{ padding:12px 6px; border-bottom:1px solid var(--border-soft); border-radius:0; }
+    .nav-cta{ margin:10px 6px 0; text-align:center; }
+    .burger{ display:flex; }
+  }
+
+  /* ==========================================================
+     HERO
+     ========================================================== */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:150px 0 90px;
+    border-bottom:1px solid var(--border-soft);
+  }
+
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:34px;
+  }
+
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:13px 16px; background:var(--panel-2);
+    border-bottom:1px solid var(--border);
+  }
+  .term-dot{ width:11px; height:11px; border-radius:50%; }
+  .term-dot.r{ background:#e0605a; }
+  .term-dot.y{ background:#e3b341; }
+  .term-dot.g{ background:#3fb968; }
+  .term-title{
+    margin-left:8px; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-mute);
+  }
+  .term-body{
+    padding:26px 26px 30px;
+    font-family:var(--font-mono);
+    font-size:clamp(0.86rem, 1.7vw, 1rem);
+    min-height:150px;
+  }
+  .term-line{ white-space:pre-wrap; word-break:break-word; }
+  .term-prompt{ color:var(--accent-2); }
+  .term-kw{ color:var(--accent-2); }
+  .term-str{ color:var(--accent); }
+  .term-comment{ color:var(--text-mute); }
+  .term-out{ color:var(--text-dim); margin-top:14px; }
+  .caret{
+    display:inline-block; width:8px; height:1.05em; background:var(--accent);
+    vertical-align:text-bottom; margin-left:2px; animation:blink 1s steps(1) infinite;
+  }
+
+  .result-card{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:24px;
+    align-items:center;
+    opacity:0; transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .result-card.show{ opacity:1; transform:translateY(0); }
+
+  .avatar-wrap{
+    position:relative; width:132px; height:132px; flex-shrink:0;
+  }
+  .avatar-wrap img{
+    width:132px; height:132px; object-fit:cover; border-radius:var(--radius-md);
+    border:1px solid var(--border);
+  }
+  .avatar-wrap::after{
+    content:"";
+    position:absolute; inset:-6px;
+    border:1px solid var(--accent-dim);
+    border-radius:calc(var(--radius-md) + 6px);
+    opacity:0.5;
+  }
+  .avatar-tag{
+    position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+    background:var(--good); color:#04211a; font-family:var(--font-mono);
+    font-size:0.62rem; font-weight:600; padding:3px 9px; border-radius:20px;
+    white-space:nowrap; letter-spacing:0.02em;
+  }
+
+  .result-info h1{
+    font-size:clamp(1.9rem, 4vw, 2.6rem); font-weight:700; letter-spacing:-0.02em;
+  }
+  .result-info .role{
+    font-family:var(--font-mono); color:var(--accent); font-size:1rem; margin-top:8px;
+  }
+  .result-info .tagline{
+    color:var(--text-dim); margin-top:14px; max-width:60ch; font-size:1rem;
+  }
+
+  .hero-actions{
+    margin-top:30px; display:flex; flex-wrap:wrap; gap:12px;
+  }
+  .btn{
+    font-family:var(--font-mono); font-size:0.85rem;
+    padding:12px 20px; border-radius:var(--radius-sm);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--accent); color:#04211d; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#7ff2df; }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--accent-dim); color:var(--accent); }
+
+  .hero-meta{
+    margin-top:56px; display:flex; flex-wrap:wrap; gap:10px 34px;
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--text-mute);
+  }
+  .hero-meta span b{ color:var(--text-dim); font-weight:500; }
+  .dot-live{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--good); margin-right:7px; box-shadow:0 0 0 3px rgba(52,211,153,0.15);
+  }
+
+  /* ==========================================================
+     REVEAL ON SCROLL
+     ========================================================== */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ==========================================================
+     ABOUT
+     ========================================================== */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:start;
+  }
+  .about-copy p{ color:var(--text-dim); font-size:1.02rem; margin:0 0 18px; max-width:60ch; }
+  .about-copy strong{ color:var(--text); font-weight:600; }
+
+  .schema-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .schema-head{
+    padding:14px 18px; background:var(--panel-2); border-bottom:1px solid var(--border);
+    font-family:var(--font-mono); font-size:0.75rem; color:var(--text-mute);
+    display:flex; justify-content:space-between;
+  }
+  .schema-row{
+    display:grid; grid-template-columns:120px 1fr; gap:10px;
+    padding:14px 18px; border-bottom:1px solid var(--border-soft);
+    font-size:0.9rem;
+  }
+  .schema-row:last-child{ border-bottom:none; }
+  .schema-key{ font-family:var(--font-mono); color:var(--text-mute); font-size:0.78rem; padding-top:2px; }
+  .schema-val{ color:var(--text); }
+  .schema-val a{ color:var(--accent); border-bottom:1px dotted var(--accent-dim); }
+  .schema-val a:hover{ color:#7ff2df; }
+  .status-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:0.75rem; color:var(--good);
+  }
+  .status-pill::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--good); }
+
+  /* ==========================================================
+     SKILLS
+     ========================================================== */
+  .skills-tables{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .skill-table{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .skill-table-head{
+    padding:16px 20px; border-bottom:1px solid var(--border); background:var(--panel-2);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .skill-table-head h3{
+    font-family:var(--font-mono); font-size:0.85rem; font-weight:500; color:var(--text);
+    letter-spacing:0.02em;
+  }
+  .skill-table-head .count{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-mute); }
+
+  .skill-row{
+    display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:14px;
+    padding:15px 20px; border-bottom:1px solid var(--border-soft);
+    transition:background .2s ease;
+  }
+  .skill-row:last-child{ border-bottom:none; }
+  .skill-row:hover{ background:rgba(94,234,212,0.045); }
+  .skill-idx{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-mute); }
+  .skill-name{ font-size:0.95rem; color:var(--text); }
+  .skill-name small{ display:block; color:var(--text-mute); font-size:0.76rem; margin-top:2px; font-family:var(--font-mono); }
+  .skill-level{
+    font-family:var(--font-mono); font-size:0.68rem; padding:4px 9px; border-radius:20px;
+    white-space:nowrap; letter-spacing:0.02em;
+  }
+  .lvl-core{ color:var(--accent); background:rgba(94,234,212,0.1); border:1px solid rgba(94,234,212,0.25); }
+  .lvl-working{ color:var(--accent-2); background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.25); }
+
+  @media (max-width: 860px){
+    .skills-tables, .about-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ==========================================================
+     EDUCATION
+     ========================================================== */
+  .edu-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:32px; display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:flex-start;
+  }
+  .edu-icon{
+    width:52px; height:52px; border-radius:12px; background:var(--panel-2);
+    border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    color:var(--accent); flex-shrink:0;
+  }
+  .edu-card h3{ font-size:1.2rem; font-weight:600; }
+  .edu-card .org{ color:var(--accent); font-family:var(--font-mono); font-size:0.85rem; margin-top:6px; }
+  .edu-card p{ color:var(--text-dim); margin:14px 0 0; max-width:65ch; }
+  .edu-tags{ margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);
+    border:1px solid var(--border); padding:5px 11px; border-radius:20px;
+  }
+  .edu-link{
+    margin-top:20px; display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:0.82rem; color:var(--accent);
+    border-bottom:1px solid var(--accent-dim); padding-bottom:2px;
+  }
+  .edu-link:hover{ color:#7ff2df; }
+  @media (max-width:600px){ .edu-card{ grid-template-columns:1fr; } }
+
+  /* ==========================================================
+     PROJECTS
+     ========================================================== */
+  .project-list{ display:flex; flex-direction:column; gap:20px; }
+  .project-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:0; overflow:hidden; transition:border-color .25s ease, transform .25s ease;
+  }
+  .project-card:hover{ border-color:var(--border); transform:translateY(-2px); }
+  .project-top{
+    padding:24px 26px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:flex-start;
+  }
+  .project-id{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-mute); }
+  .project-name{ font-size:1.28rem; font-weight:600; margin-top:6px; font-family:var(--font-display); }
+  .project-badge{
+    font-family:var(--font-mono); font-size:0.72rem; padding:5px 12px; border-radius:20px;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap; height:fit-content;
+  }
+  .badge-done{ color:var(--good); background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.28); }
+  .badge-progress{ color:var(--pending); background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.28); }
+  .badge-done::before{ content:"●"; font-size:0.6em; }
+  .badge-progress::before{ content:"●"; font-size:0.6em; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+
+  .project-body{ padding:0 26px 26px; }
+  .project-desc{ color:var(--text-dim); max-width:70ch; font-size:0.96rem; }
+  .project-stack{ margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .stack-chip{
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);
+    background:var(--panel-2); border:1px solid var(--border-soft); padding:5px 10px; border-radius:6px;
+  }
+  .project-fields{
+    margin-top:20px; padding-top:18px; border-top:1px solid var(--border-soft);
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  }
+  .field-label{ font-family:var(--font-mono); font-size:0.68rem; color:var(--text-mute); text-transform:uppercase; letter-spacing:0.06em; }
+  .field-value{ font-size:0.88rem; color:var(--text); margin-top:5px; }
+  @media (max-width:640px){ .project-fields{ grid-template-columns:1fr 1fr; } }
+
+  /* ==========================================================
+     CONTACT
+     ========================================================== */
+  .contact-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:44px; text-align:left;
+    position:relative; overflow:hidden;
+  }
+  .contact-card::before{
+    content:""; position:absolute; top:-40%; right:-10%; width:340px; height:340px;
+    background:radial-gradient(circle, rgba(94,234,212,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .contact-card h2{ font-size:clamp(1.6rem,3.6vw,2.2rem); max-width:20ch; }
+  .contact-card p.lead{ color:var(--text-dim); margin-top:14px; max-width:56ch; }
+
+  .contact-methods{
+    margin-top:34px; display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+  }
+  .contact-method{
+    display:flex; align-items:center; gap:14px;
+    background:var(--panel-2); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+    padding:16px 18px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .contact-method:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
+  .contact-method .ic{
+    width:38px; height:38px; border-radius:9px; background:var(--panel); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0;
+  }
+  .contact-method .cm-label{ font-family:var(--font-mono); font-size:0.68rem; color:var(--text-mute); text-transform:uppercase; letter-spacing:0.05em; }
+  .contact-method .cm-value{ font-size:0.92rem; color:var(--text); margin-top:2px; word-break:break-word; }
+  @media (max-width:600px){ .contact-methods{ grid-template-columns:1fr; } .contact-card{ padding:28px; } }
+
+  /* ==========================================================
+     FOOTER
+     ========================================================== */
+  footer{ padding:36px 0 50px; }
+  .footer-inner{
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--text-mute);
+  }
+  .footer-inner a{ color:var(--text-mute); transition:color .2s ease; }
+  .footer-inner a:hover{ color:var(--accent); }
+  .back-top{
+    border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 14px;
+  }
+  .back-top:hover{ border-color:var(--accent-dim); color:var(--accent); }
+
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="p1">munim</span><span class="p2">@apex</span><span class="cursor"></span></a>
+    <nav class="links" id="navLinks">
+      <a href="#about"><span class="idx">01</span>about</a>
+      <a href="#skills"><span class="idx">02</span>skills</a>
+      <a href="#education"><span class="idx">03</span>education</a>
+      <a href="#projects"><span class="idx">04</span>projects</a>
+      <a href="#contact" class="nav-cta">contact →</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+
+    <div class="terminal reveal in">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">sqlplus — munim@production</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line" id="typedLine"></div>
+        <div class="term-out" id="typedOut" style="opacity:0;"></div>
+      </div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="avatar-wrap">
+        <img src="profile.jpg" alt="Portrait of Munim Hasan">
+        <span class="avatar-tag">Open to work</span>
+      </div>
+      <div class="result-info">
+        <!-- EDIT: NAME / ROLE -->
+        <h1>Munim Hasan</h1>
+        <div class="role">Oracle APEX Developer</div>
+        <!-- EDIT: TAGLINE -->
+        <p class="tagline">I design and build enterprise data applications on the Oracle stack — from PL/SQL logic and Forms &amp; Reports to modern low-code apps in Oracle APEX.</p>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <a href="https://www.linkedin.com/in/munim-undefined-b72684320/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+
+    <div class="hero-meta">
+      <span><span class="dot-live"></span><b>Available</b> for Oracle APEX &amp; PL/SQL roles</span>
+      <span>📍 <b>Bangladesh</b></span>
+      <span>🎓 <b>IsDB‑BISEW</b> IT Scholarship Graduate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">01 / about</p>
+      <h2>Turning business processes into reliable database applications.</h2>
+      <div class="about-copy" style="margin-top:24px;">
+        <!-- EDIT: ABOUT TEXT — write 2–3 short paragraphs about yourself -->
+        <p>I'm an <strong>Oracle APEX Developer</strong> who recently completed the <strong>Oracle Database Application Development</strong> track under the IsDB‑BISEW IT Scholarship Program. The program gave me hands‑on depth in PL/SQL, SQL, Oracle Forms &amp; Reports, and Oracle APEX — the full toolkit for building real, production‑style enterprise systems.</p>
+        <p>I like working close to the data: designing schemas, writing efficient PL/SQL, and shaping that logic into interfaces people actually enjoy using — whether that's a classic Forms &amp; Reports module or a modern, responsive Oracle APEX app.</p>
+        <p>Alongside the Oracle stack, I'm comfortable with <strong>HTML, CSS, JavaScript and jQuery</strong>, which I use to fine‑tune APEX pages and build the small custom interactions that make an app feel finished.</p>
+      </div>
+    </div>
+
+    <div class="schema-card reveal">
+      <div class="schema-head"><span>TABLE: developer</span><span>1 row</span></div>
+      <!-- EDIT: quick facts table -->
+      <div class="schema-row"><div class="schema-key">name</div><div class="schema-val">Munim Hasan</div></div>
+      <div class="schema-row"><div class="schema-key">role</div><div class="schema-val">Oracle APEX Developer</div></div>
+      <div class="schema-row"><div class="schema-key">education</div><div class="schema-val"><a href="https://apply.idb-bisew.info/Home/CourseDeatils/4" target="_blank" rel="noopener">Oracle DB App Dev, IsDB‑BISEW</a></div></div>
+      <div class="schema-row"><div class="schema-key">stack</div><div class="schema-val">PL/SQL · APEX · Forms &amp; Reports</div></div>
+      <div class="schema-row"><div class="schema-key">phone</div><div class="schema-val">+880 1868‑410371</div></div>
+      <div class="schema-row"><div class="schema-key">status</div><div class="schema-val"><span class="status-pill">Available for hire</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SKILLS ============================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 / skills</p>
+      <h2>What I build with</h2>
+      <p>Two tables, one stack — the Oracle technologies I work in daily, plus the front‑end tools I use to polish and extend them.</p>
+    </div>
+
+    <div class="skills-tables">
+      <!-- EDIT: add/remove skill-row blocks here -->
+      <div class="skill-table reveal">
+        <div class="skill-table-head"><h3>ORACLE_STACK</h3><span class="count">5 rows</span></div>
+
+        <div class="skill-row"><span class="skill-idx">01</span><div class="skill-name">PL/SQL<small>Procedures, packages, triggers, cursors</small></div><span class="skill-level lvl-core">Core</span></div>
+        <div class="skill-row"><span class="skill-idx">02</span><div class="skill-name">SQL<small>Query design &amp; data modeling</small></div><span class="skill-level lvl-core">Core</span></div>
+        <div class="skill-row"><span class="skill-idx">03</span><div class="skill-name">Oracle APEX<small>Low‑code enterprise apps</small></div><span class="skill-level lvl-core">Core</span></div>
+        <div class="skill-row"><span class="skill-idx">04</span><div class="skill-name">Oracle Forms<small>Screen &amp; form‑module design</small></div><span class="skill-level lvl-core">Core</span></div>
+        <div class="skill-row"><span class="skill-idx">05</span><div class="skill-name">Oracle Reports<small>Report layouts &amp; data output</small></div><span class="skill-level lvl-core">Core</span></div>
+      </div>
+
+      <div class="skill-table reveal">
+        <div class="skill-table-head"><h3>WEB_STACK</h3><span class="count">4 rows</span></div>
+
+        <div class="skill-row"><span class="skill-idx">01</span><div class="skill-name">HTML<small>Semantic page structure</small></div><span class="skill-level lvl-working">Working</span></div>
+        <div class="skill-row"><span class="skill-idx">02</span><div class="skill-name">CSS<small>Styling APEX pages &amp; layouts</small></div><span class="skill-level lvl-working">Working</span></div>
+        <div class="skill-row"><span class="skill-idx">03</span><div class="skill-name">JavaScript<small>Client‑side interactivity</small></div><span class="skill-level lvl-working">Working</span></div>
+        <div class="skill-row"><span class="skill-idx">04</span><div class="skill-name">jQuery<small>DOM &amp; dynamic action helpers</small></div><span class="skill-level lvl-working">Working</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EDUCATION ============================== -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 / education</p>
+      <h2>Training</h2>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+      </div>
+      <div>
+        <!-- EDIT: education details -->
+        <h3>Oracle Database Application Development</h3>
+        <div class="org">IsDB‑BISEW IT Scholarship Program</div>
+        <p>An intensive, hands‑on program covering the full Oracle development lifecycle — database fundamentals, PL/SQL programming, Oracle Forms &amp; Reports, and building modern applications with Oracle APEX.</p>
+        <div class="edu-tags">
+          <span class="tag">PL/SQL</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Oracle Forms &amp; Reports</span>
+          <span class="tag">Oracle APEX</span>
+        </div>
+        <a class="edu-link" href="https://apply.idb-bisew.info/Home/CourseDeatils/4" target="_blank" rel="noopener">View course details ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROJECTS ============================== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 / projects</p>
+      <h2>Selected work</h2>
+      <p>Two builds of the same problem — a Human Resource Management System — approached with two different parts of the Oracle toolkit.</p>
+    </div>
+
+    <div class="project-list">
+      <!-- EDIT: copy a .project-card block to add a new project -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div>
+            <div class="project-id">PROJECT_ID · 002</div>
+            <div class="project-name">HR Management System — Oracle APEX</div>
+          </div>
+          <span class="project-badge badge-progress">In progress</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A modern, browser‑based Human Resource Management System built on Oracle APEX — covering employee records, workflows, and reporting through a low‑code, data‑driven interface.</p>
+          <div class="project-stack">
+            <span class="stack-chip">Oracle APEX</span>
+            <span class="stack-chip">PL/SQL</span>
+            <span class="stack-chip">SQL</span>
+            <span class="stack-chip">JavaScript</span>
+          </div>
+          <div class="project-fields">
+            <div><div class="field-label">Role</div><div class="field-value">Developer</div></div>
+            <div><div class="field-label">Status</div><div class="field-value">Ongoing</div></div>
+            <div><div class="field-label">Type</div><div class="field-value">Personal project</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div>
+            <div class="project-id">PROJECT_ID · 001</div>
+            <div class="project-name"><a href="https://drive.google.com/file/d/1MwqgEW2ArdDPanE1m8Jj5p-MBxFrtC8b/view?usp=sharing" target="_blank" rel="noopener noreferrer">HR Management System — Oracle Forms &amp; Reports</a></div>
+          </div>
+          <span class="project-badge badge-done">Completed</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A desktop‑style Human Resource Management System built using Oracle Forms &amp; Reports, handling core HR data entry, validation and structured report output.</p>
+          <div class="project-stack">
+            <span class="stack-chip">Oracle Forms</span>
+            <span class="stack-chip">Oracle Reports</span>
+            <span class="stack-chip">PL/SQL</span>
+            <span class="stack-chip">SQL</span>
+          </div>
+          <div class="project-fields">
+            <div><div class="field-label">Role</div><div class="field-value">Developer</div></div>
+            <div><div class="field-label">Status</div><div class="field-value">Completed</div></div>
+            <div><div class="field-label">Type</div><div class="field-value">Coursework project</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT: This is a placeholder card — replace or delete it once you add a real next project -->
+      <div class="project-card reveal" style="opacity:0.55;">
+        <div class="project-top">
+          <div>
+            <div class="project-id">PROJECT_ID · 003</div>
+            <div class="project-name">Your next project</div>
+          </div>
+          <span class="project-badge" style="color:var(--text-mute); background:var(--panel-2); border:1px solid var(--border-soft);">Planned</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Add a short description here once you start a new project — this card is a template you can duplicate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <p class="eyebrow">05 / contact</p>
+      <h2>Let's build something reliable together.</h2>
+      <p class="lead">Open to Oracle APEX and PL/SQL developer roles, freelance work, and collaborations. Reach out directly — I usually reply within a day.</p>
+
+      <div class="contact-methods">
+        <a class="contact-method" href="tel:+8801868410371">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+          <span><span class="cm-label">Phone</span><span class="cm-value">01868‑410371</span></span>
+        </a>
+        <a class="contact-method" href="https://www.linkedin.com/in/munim-undefined-b72684320/" target="_blank" rel="noopener">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+          <span><span class="cm-label">LinkedIn</span><span class="cm-value">/in/munim‑undefined</span></span>
+        </a>
+        <!-- EDIT: replace with your real email once you have one you want listed -->
+        <a class="contact-method" href="#">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+          <span><span class="cm-label">Email</span><span class="cm-value">Add your email here</span></span>
+        </a>
+        <a class="contact-method" href="#top">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/></svg></span>
+          <span><span class="cm-label">Location</span><span class="cm-value">Bangladesh</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Munim Hasan — built with SQL on the mind.</span>
+    <a href="#top" class="back-top">back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- Footer year ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- Nav scroll state ----------
+  const navEl = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive:true });
+
+  // ---------- Mobile menu ----------
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // ---------- Active link highlight ----------
+  const sections = document.querySelectorAll('section[id]');
+  const linkMap = {};
+  navLinks.querySelectorAll('a[href^="#"]').forEach(a => linkMap[a.getAttribute('href').slice(1)] = a);
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = linkMap[entry.target.id];
+      if (!link) return;
+      if (entry.isIntersecting) {
+        Object.values(linkMap).forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Terminal typing effect ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typedLine = document.getElementById('typedLine');
+  const typedOut = document.getElementById('typedOut');
+  const resultCard = document.getElementById('resultCard');
+
+  const promptHTML = '<span class="term-prompt">SQL&gt;</span> ';
+  const queryPlain = "SELECT full_name, role, status\n     FROM   developers\n     WHERE  name = 'Munim Hasan';";
+
+  function colorize(text){
+    return text
+      .replace(/\b(SELECT|FROM|WHERE)\b/g, '<span class="term-kw">$1</span>')
+      .replace(/'Munim Hasan'/g, '<span class="term-str">\'Munim Hasan\'</span>');
+  }
+
+  function finish(){
+    typedLine.innerHTML = promptHTML + colorize(queryPlain);
+    typedOut.style.opacity = '1';
+    typedOut.textContent = '1 row selected.';
+    resultCard.classList.add('show');
+  }
+
+  if (reduceMotion) {
+    finish();
+  } else {
+    let i = 0;
+    typedLine.innerHTML = promptHTML + '<span class="caret"></span>';
+    const typer = setInterval(() => {
+      i++;
+      const chunk = queryPlain.slice(0, i);
+      typedLine.innerHTML = promptHTML + colorize(chunk) + '<span class="caret"></span>';
+      if (i >= queryPlain.length) {
+        clearInterval(typer);
+        setTimeout(() => {
+          typedLine.innerHTML = promptHTML + colorize(queryPlain);
+          typedOut.style.transition = 'opacity .4s ease';
+          typedOut.style.opacity = '1';
+          typedOut.textContent = '1 row selected.';
+          setTimeout(() => resultCard.classList.add('show'), 250);
+        }, 350);
+      }
+    }, 22);
+  }
+</script>
+
+</body>
+</html>
