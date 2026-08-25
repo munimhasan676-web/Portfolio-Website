@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Munim Hasan — Oracle APEX Developer</title>
+<meta name="description" content="Detailed case studies of Munim Hasan's Oracle projects — an HR Management System built with Oracle Forms & Reports, and an HR Management System built with Oracle APEX. Includes screenshots, a walkthrough video, and a live demo.">
+
+<!-- ============================================================
+     THIS IS THE STANDALONE "PROJECTS" PAGE.
+     - It has its own URL (projects.html) so you can paste a direct
+       link to it in your CV / resume, e.g.:
+       https://yourusername.github.io/your-repo/projects.html
+     - It shares the same design system (colors, fonts) as index.html.
+     - Screenshots live in: assets/screenshots/
+     - Your walkthrough video goes in: assets/video/forms-reports-demo.mp4
+       (see the HOW TO ADD YOUR VIDEO note near the <iframe> tag below)
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================
+     DESIGN TOKENS — change these to re-theme the whole site
+     ========================================================== */
+  :root{
+    /* --- Surfaces --- */
+    --bg:            #0a0e14;
+    --bg-soft:       #0d1219;
+    --panel:         #111823;
+    --panel-2:       #141d2a;
+    --border:        #212c3a;
+    --border-soft:   #1a2330;
+
+    /* --- Text --- */
+    --text:          #e9eef4;
+    --text-dim:      #aab6c6;
+    --text-mute:     #6d7c8e;
+
+    /* --- Accents (drawn from a SQL editor's syntax palette) --- */
+    --accent:        #5eead4;   /* cyan  — strings / primary accent   */
+    --accent-dim:    #2f8f83;
+    --accent-2:      #f5a623;   /* amber — keywords / secondary accent */
+    --accent-2-dim:  #a5721b;
+    --good:          #34d399;  /* completed / success   */
+    --pending:       #f5a623;  /* in progress            */
+
+    /* --- Type --- */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* --- Shape --- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --container: 1080px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(94,234,212,0.07), transparent 60%),
+      radial-gradient(900px 500px at 5% 10%, rgba(245,166,35,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent); color:#04211d; }
+
+  a:focus-visible,
+  button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:var(--container); margin:0 auto; padding:0 24px; }
+  .mono{ font-family:var(--font-mono); }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--accent-dim);
+    display:inline-block;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); margin:0; color:var(--text); }
+
+  section{ padding:100px 0; border-bottom:1px solid var(--border-soft); position:relative; }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{ margin-bottom:48px; max-width:680px; }
+  .section-head h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); font-weight:600; letter-spacing:-0.01em; }
+  .section-head p{ color:var(--text-dim); margin-top:14px; font-size:1.02rem; }
+
+  /* ==========================================================
+     NAV (same as index.html)
+     ========================================================== */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,14,20,0.7);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.nav.scrolled{ border-bottom-color:var(--border-soft); background:rgba(10,14,20,0.88); }
+
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--font-mono); font-size:0.95rem; font-weight:500;
+    color:var(--text); display:flex; align-items:center; gap:2px;
+  }
+  .logo .p1{ color:var(--accent); }
+  .logo .p2{ color:var(--text-mute); }
+  .logo .cursor{
+    display:inline-block; width:7px; height:15px; margin-left:5px;
+    background:var(--accent); animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  nav.links{ display:flex; gap:2px; align-items:center; }
+  nav.links a{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-mute);
+    padding:8px 14px;
+    border-radius:var(--radius-sm);
+    transition:color .2s ease, background .2s ease;
+    position:relative;
+  }
+  nav.links a:hover{ color:var(--text); background:rgba(255,255,255,0.04); }
+  nav.links a.active{ color:var(--accent); }
+  nav.links a .idx{ color:var(--accent-2); margin-right:6px; opacity:0.75; }
+
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.8rem;
+    border:1px solid var(--accent-dim); color:var(--accent);
+    padding:8px 16px; border-radius:var(--radius-sm);
+    transition:background .2s ease, color .2s ease;
+    margin-left:8px; white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--accent); color:#04211d; }
+
+  .burger{
+    display:none; width:38px; height:38px; border-radius:8px;
+    border:1px solid var(--border); background:var(--panel);
+    align-items:center; justify-content:center; cursor:pointer;
+  }
+  .burger span, .burger span::before, .burger span::after{
+    content:""; display:block; width:16px; height:1.5px; background:var(--text-dim);
+    position:relative; transition:transform .25s ease, opacity .25s ease;
+  }
+  .burger span::before{ position:absolute; top:-6px; }
+  .burger span::after{ position:absolute; top:6px; }
+  .burger.open span{ background:transparent; }
+  .burger.open span::before{ transform:rotate(45deg); top:0; }
+  .burger.open span::after{ transform:rotate(-45deg); top:0; }
+
+  @media (max-width: 780px){
+    nav.links{
+      position:fixed; top:68px; right:0; left:0;
+      background:rgba(10,14,20,0.97); backdrop-filter:blur(10px);
+      flex-direction:column; align-items:stretch; gap:0;
+      padding:8px 24px 20px; border-bottom:1px solid var(--border-soft);
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    nav.links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+    nav.links a{ padding:12px 6px; border-bottom:1px solid var(--border-soft); border-radius:0; }
+    .nav-cta{ margin:10px 6px 0; text-align:center; }
+    .burger{ display:flex; }
+  }
+
+  /* ==========================================================
+     REVEAL ON SCROLL
+     ========================================================== */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ==========================================================
+     PAGE HERO
+     ========================================================== */
+  .p-hero{ padding:150px 0 70px; border-bottom:1px solid var(--border-soft); }
+  .p-hero .eyebrow{ margin-bottom:18px; }
+  .p-hero h1{ font-size:clamp(2rem,4.6vw,3rem); font-weight:700; letter-spacing:-0.02em; max-width:18ch; }
+  .p-hero p{ color:var(--text-dim); margin-top:16px; max-width:62ch; font-size:1.05rem; }
+  .p-hero .back-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:26px;
+    font-family:var(--font-mono); font-size:0.82rem; color:var(--accent);
+    border-bottom:1px solid var(--accent-dim); padding-bottom:2px;
+  }
+  .p-hero .back-link:hover{ color:#7ff2df; }
+
+  /* ==========================================================
+     PROJECT DETAIL BLOCKS
+     ========================================================== */
+  .pd-top{
+    display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:flex-start;
+    margin-bottom:8px;
+  }
+  .pd-id{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-mute); }
+  .pd-name{ font-size:clamp(1.4rem,3vw,1.9rem); font-weight:600; margin-top:6px; font-family:var(--font-display); }
+  .pd-badge{
+    font-family:var(--font-mono); font-size:0.72rem; padding:5px 12px; border-radius:20px;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap; height:fit-content;
+  }
+  .badge-done{ color:var(--good); background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.28); }
+  .badge-progress{ color:var(--pending); background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.28); }
+  .badge-done::before{ content:"●"; font-size:0.6em; }
+  .badge-progress::before{ content:"●"; font-size:0.6em; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+
+  .pd-desc{ color:var(--text-dim); max-width:74ch; font-size:1rem; margin-top:18px; }
+  .pd-stack{ margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .stack-chip{
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);
+    background:var(--panel-2); border:1px solid var(--border-soft); padding:5px 10px; border-radius:6px;
+  }
+
+  /* ---------- Screenshot slideshow ---------- */
+  .slideshow{
+    margin-top:40px;
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .slideshow-frame{
+    position:relative; width:100%; aspect-ratio:16/9; background:#000;
+  }
+  .slideshow-frame img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    background:#05070a;
+    opacity:0; transition:opacity .5s ease;
+  }
+  .slideshow-frame img.active{ opacity:1; }
+  .slideshow-caption-bar{
+    padding:16px 20px; border-top:1px solid var(--border);
+    display:flex; align-items:center; gap:14px; background:var(--panel-2);
+  }
+  .slideshow-caption-bar .cap-index{
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--accent); flex-shrink:0;
+  }
+  .slideshow-caption-bar p{
+    margin:0; color:var(--text-dim); font-size:0.9rem; min-height:1.4em;
+  }
+  .slideshow-controls{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:12px 20px 18px; background:var(--panel-2);
+  }
+  .slide-btn{
+    width:34px; height:34px; border-radius:8px; border:1px solid var(--border);
+    background:var(--panel); color:var(--text-dim); font-size:1rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .slide-btn:hover{ border-color:var(--accent-dim); color:var(--accent); }
+  .slide-dots{ display:flex; gap:7px; flex-wrap:wrap; justify-content:center; }
+  .slide-dot{
+    width:8px; height:8px; border-radius:50%; border:none; padding:0;
+    background:var(--border); cursor:pointer; transition:background .2s ease, transform .2s ease;
+  }
+  .slide-dot.active{ background:var(--accent); transform:scale(1.25); }
+
+  /* ---------- Video ---------- */
+  .project-video{
+    margin-top:22px;
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .project-video video{ width:100%; display:block; background:#000; }
+  .video-embed{ position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .video-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-label{
+    padding:12px 20px; border-top:1px solid var(--border); background:var(--panel-2);
+    font-family:var(--font-mono); font-size:0.75rem; color:var(--text-mute);
+  }
+
+  /* ---------- Live demo / credentials ---------- */
+  .demo-box{
+    margin-top:32px;
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:26px 28px;
+  }
+  .demo-box h3{ font-size:1.05rem; font-weight:600; }
+  .demo-box p.hint{ color:var(--text-dim); font-size:0.9rem; margin-top:8px; max-width:60ch; }
+  .cred-grid{
+    margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px;
+  }
+  .cred-item{
+    background:var(--panel-2); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+    padding:14px 16px;
+  }
+  .cred-item .cred-label{ font-family:var(--font-mono); font-size:0.68rem; color:var(--text-mute); text-transform:uppercase; letter-spacing:0.06em; }
+  .cred-item .cred-value{ font-family:var(--font-mono); font-size:1rem; color:var(--accent); margin-top:6px; }
+  .demo-actions{ margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
+  .btn{
+    font-family:var(--font-mono); font-size:0.85rem;
+    padding:12px 20px; border-radius:var(--radius-sm);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{ background:var(--accent); color:#04211d; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#7ff2df; }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--accent-dim); color:var(--accent); }
+
+  .project-block{ padding-bottom:100px; }
+  .project-block + .project-block{
+    border-top:1px solid var(--border-soft); padding-top:100px;
+  }
+
+  /* ==========================================================
+     FOOTER
+     ========================================================== */
+  footer{ padding:36px 0 50px; }
+  .footer-inner{
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--text-mute);
+  }
+  .footer-inner a{ color:var(--text-mute); transition:color .2s ease; }
+  .footer-inner a:hover{ color:var(--accent); }
+  .back-top{
+    border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 14px;
+  }
+  .back-top:hover{ border-color:var(--accent-dim); color:var(--accent); }
+
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="logo"><span class="p1">munim</span><span class="p2">@apex</span><span class="cursor"></span></a>
+    <nav class="links" id="navLinks">
+      <a href="index.html#about"><span class="idx">01</span>about</a>
+      <a href="index.html#skills"><span class="idx">02</span>skills</a>
+      <a href="index.html#education"><span class="idx">03</span>education</a>
+      <a href="projects.html" class="active"><span class="idx">04</span>projects</a>
+      <a href="index.html#contact" class="nav-cta">contact →</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== PAGE HERO ============================== -->
+<section class="p-hero">
+  <div class="wrap reveal">
+    <p class="eyebrow">04 / projects</p>
+    <h1>Project case studies</h1>
+    <p>Two builds of the same problem — a Human Resource Management System — approached with two different parts of the Oracle toolkit: a classic desktop-style build in Oracle Forms &amp; Reports, and a modern browser-based build in Oracle APEX.</p>
+    <a href="index.html#top" class="back-link">← Back to home</a>
+  </div>
+</section>
+
+<!-- ============================== PROJECT 1: FORMS & REPORTS ============================== -->
+<section id="forms-reports" class="project-block">
+  <div class="wrap">
+    <div class="pd-top reveal">
+      <div>
+        <div class="pd-id">PROJECT_ID · 001</div>
+        <div class="pd-name">HR Management System — Oracle Forms &amp; Reports</div>
+      </div>
+      <span class="pd-badge badge-done">Completed</span>
+    </div>
+    <p class="pd-desc reveal">A desktop-style Human Resource Management System built using Oracle Forms &amp; Reports — covering employee records, leave requests and approvals, and attendance tracking, with structured report output for HR staff.</p>
+    <div class="pd-stack reveal">
+      <span class="stack-chip">Oracle Forms</span>
+      <span class="stack-chip">Oracle Reports</span>
+      <span class="stack-chip">PL/SQL</span>
+      <span class="stack-chip">SQL</span>
+    </div>
+
+    <!-- ---------- SCREENSHOT SLIDESHOW ---------- -->
+    <!-- EDIT: to add/remove/reorder screenshots, add/remove an <img> below
+         AND the matching caption in the "formsSlides" array in the script
+         near the bottom of this file. Keep them in the same order. -->
+    <div class="slideshow reveal" data-slideshow="forms">
+      <div class="slideshow-frame">
+        <img src="assets/screenshots/forms-01-login.png" alt="HRMS login screen" class="active">
+        <img src="assets/screenshots/forms-02-leave-request-form.png" alt="Add new leave request form">
+        <img src="assets/screenshots/forms-03-leave-request-list.png" alt="All requested leaves list">
+        <img src="assets/screenshots/forms-04-attendance-terminal.png" alt="Employee attendance terminal">
+        <img src="assets/screenshots/forms-05-attendance-control.png" alt="HR attendance control screen">
+        <img src="assets/screenshots/forms-06-insert-employee.png" alt="Add new employee form">
+        <img src="assets/screenshots/forms-07-all-employees.png" alt="All employees list">
+        <img src="assets/screenshots/forms-08-leave-approvals.png" alt="Leave approvals dashboard">
+        <img src="assets/screenshots/forms-09-hr-dashboard.png" alt="HR dashboard overview">
+      </div>
+      <div class="slideshow-caption-bar">
+        <span class="cap-index mono" data-cap-index>01 / 09</span>
+        <p data-cap-text>Secure login screen — employees sign in with a username and password to access the HRMS.</p>
+      </div>
+      <div class="slideshow-controls">
+        <button class="slide-btn" data-slide-prev aria-label="Previous screenshot">‹</button>
+        <div class="slide-dots" data-slide-dots></div>
+        <button class="slide-btn" data-slide-next aria-label="Next screenshot">›</button>
+      </div>
+    </div>
+
+    <!-- ---------- WALKTHROUGH VIDEO (hosted on Google Drive) ---------- -->
+    <!--
+      HOW TO ADD YOUR VIDEO:
+      1. Upload your video file to Google Drive (drive.google.com → New →
+         File upload).
+      2. Right-click the uploaded file → Share.
+      3. Under "General access", change it from "Restricted" to
+         "Anyone with the link", with the role set to "Viewer". This step
+         is required — if it stays "Restricted", visitors will see an
+         "access denied" screen instead of your video.
+      4. Click "Copy link". It will look like:
+             https://drive.google.com/file/d/XXXXXXXXXXXXXXXXXXXXXXX/view?usp=sharing
+      5. Copy just the ID part (the long string between /d/ and /view) and
+         paste it below, replacing YOUR_FILE_ID_HERE in the iframe "src".
+      That's it — no file size limit, no upload to GitHub needed.
+    -->
+    <div class="project-video reveal">
+      <div class="video-embed">
+        <iframe
+          src="https://drive.google.com/file/d/1MwqgEW2ArdDPanE1m8Jj5p-MBxFrtC8b/preview"
+          title="Walkthrough — Munim explains the Oracle Forms & Reports HRMS project"
+          loading="lazy"
+          allow="autoplay"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-label">▶ Walkthrough — Munim explains the Oracle Forms &amp; Reports HRMS project</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROJECT 2: ORACLE APEX ============================== -->
+<section id="oracle-apex" class="project-block">
+  <div class="wrap">
+    <div class="pd-top reveal">
+      <div>
+        <div class="pd-id">PROJECT_ID · 002</div>
+        <div class="pd-name">HR Management System — Oracle APEX</div>
+      </div>
+      <span class="pd-badge badge-progress">In progress</span>
+    </div>
+    <p class="pd-desc reveal">A modern, browser-based Human Resource Management System built on Oracle APEX — covering employee records, workflows, and reporting through a low-code, data-driven interface. Try it live using the guest credentials below.</p>
+    <div class="pd-stack reveal">
+      <span class="stack-chip">Oracle APEX</span>
+      <span class="stack-chip">PL/SQL</span>
+      <span class="stack-chip">SQL</span>
+      <span class="stack-chip">JavaScript</span>
+    </div>
+
+    <!-- ---------- LIVE DEMO / GUEST CREDENTIALS ---------- -->
+    <div class="demo-box reveal">
+      <h3>Try the live demo</h3>
+      <p class="hint">Use the guest account below to sign in and explore the app — no need to reach out for access.</p>
+      <div class="cred-grid">
+        <div class="cred-item">
+          <div class="cred-label">Username</div>
+          <div class="cred-value">Guest</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-label">Password</div>
+          <div class="cred-value">123</div>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <a class="btn btn-primary" href="https://oracleapex.com/ords/r/munimdb/human-resource-management-system/login" target="_blank" rel="noopener">Launch live demo ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Munim Hasan — built with SQL on the mind.</span>
+    <a href="index.html#top" class="back-top">back to home ↑</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- Footer year ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- Nav scroll state ----------
+  const navEl = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive:true });
+
+  // ---------- Mobile menu ----------
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Screenshot slideshow ----------
+  // EDIT: this caption array must stay in the SAME ORDER as the <img>
+  // tags inside [data-slideshow="forms"] above — one caption per image.
+  const formsSlides = [
+    "Secure login screen — employees sign in with a username and password to access the HRMS.",
+    "Add New Leave Request form — employees submit leave type, dates, and reason directly from the desktop app.",
+    "All Requested Leaves — a running list of an employee's leave applications with real-time status.",
+    "Attendance Terminal — employees check in and check out and see their live shift schedule and recent history.",
+    "HR Attendance Control — HR staff search by department and check employees in, check them out, or mark them absent.",
+    "Add New Employee — a structured form capturing personal, official, legal, and employment details in one place.",
+    "All Employees — a searchable master list of every employee record with quick view access to full profiles.",
+    "Leave Approvals dashboard — HR reviews, approves, or rejects pending requests with live totals.",
+    "HR Dashboard — a single landing page summarizing total employees, exceptions, and pending leave requests."
+  ];
+
+  function initSlideshow(root, captions){
+    const imgs = Array.from(root.querySelectorAll('.slideshow-frame img'));
+    const dotsWrap = root.querySelector('[data-slide-dots]');
+    const capText = root.querySelector('[data-cap-text]');
+    const capIndex = root.querySelector('[data-cap-index]');
+    const prevBtn = root.querySelector('[data-slide-prev]');
+    const nextBtn = root.querySelector('[data-slide-next]');
+    let current = 0;
+    let timer = null;
+
+    imgs.forEach((img, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+    function goTo(i){
+      imgs[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (i + imgs.length) % imgs.length;
+      imgs[current].classList.add('active');
+      dots[current].classList.add('active');
+      capText.textContent = captions[current] || '';
+      capIndex.textContent = pad(current + 1) + ' / ' + pad(imgs.length);
+    }
+
+    function next(){ goTo(current + 1); }
+    function prev(){ goTo(current - 1); }
+
+    function startAuto(){
+      stopAuto();
+      timer = setInterval(next, 4500);
+    }
+    function stopAuto(){ if (timer) clearInterval(timer); }
+
+    nextBtn.addEventListener('click', () => { next(); startAuto(); });
+    prevBtn.addEventListener('click', () => { prev(); startAuto(); });
+    root.addEventListener('mouseenter', stopAuto);
+    root.addEventListener('mouseleave', startAuto);
+
+    goTo(0);
+    startAuto();
+  }
+
+  const formsShow = document.querySelector('[data-slideshow="forms"]');
+  if (formsShow) initSlideshow(formsShow, formsSlides);
+</script>
+
+</body>
+</html>
